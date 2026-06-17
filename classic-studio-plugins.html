@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Studio & Plugins - Legacy Support</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1a1a1a;line-height:1.7;background:#fff;padding:2rem 1.5rem}
+.page{max-width:780px;margin:0 auto}
+.legacy-badge{display:inline-block;background:#faece7;color:#993c1d;font-size:12px;font-weight:600;padding:4px 12px;border-radius:6px;margin-bottom:1rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:28px;font-weight:600;margin-bottom:.5rem;color:#1a1a1a}
+.subtitle{font-size:15px;color:#555;margin-bottom:1.5rem}
+.notice-box{border-left:3px solid #D85A30;background:#fdf4f0;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.notice-box p{font-size:14px;color:#555;margin-bottom:.5rem}
+.notice-box p:last-child{margin-bottom:0}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:540px){.scope-grid,.dl-grid,.lineage-grid{grid-template-columns:1fr}}
+.scope-card{background:#f7f7f7;border-radius:8px;padding:1rem 1.25rem}
+.scope-card h3{font-size:14px;font-weight:600;margin-bottom:.75rem;color:#1a1a1a}
+.scope-card ul{list-style:none;padding:0}
+.scope-card li{font-size:13px;color:#555;padding:3px 0;padding-left:1rem;position:relative}
+.scope-card li::before{content:"•";position:absolute;left:0;color:#D85A30}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;margin:2rem 0 1rem}
+.body-p{font-size:14px;color:#444;margin:.5rem 0}
+.divider{border:none;border-top:1px solid #e5e5e5;margin:1.5rem 0}
+
+/* Lineage table */
+.lineage-table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:13px}
+.lineage-table th{background:#1F3864;color:#fff;padding:8px 12px;text-align:left;font-weight:600}
+.lineage-table td{padding:8px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.lineage-table tr:nth-child(even) td{background:#f7f7f7}
+.lineage-table tr:last-child td{border-bottom:none}
+.arrow{color:#D85A30;font-weight:600;padding:0 4px}
+.modern-tag{display:inline-block;background:#e8f4e8;color:#2d6a2d;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+
+/* Troubleshooting sections */
+.ts-section{border:1px solid #e5e5e5;border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.ts-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;cursor:pointer;background:#fff;user-select:none;gap:1rem}
+.ts-header:hover{background:#fafafa}
+.ts-title-wrap{display:flex;align-items:center;gap:.75rem}
+.ts-icon{font-size:18px;color:#D85A30;flex-shrink:0}
+.ts-title{font-size:15px;font-weight:500;color:#1a1a1a}
+.ts-chevron{width:16px;height:16px;color:#999;transition:transform .2s;flex-shrink:0}
+.ts-chevron.open{transform:rotate(180deg)}
+.ts-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid #e5e5e5}
+.ts-body.open{display:block}
+.os-tabs{display:flex;gap:.5rem;margin:1rem 0 .75rem}
+.os-tab{font-size:13px;font-weight:500;padding:5px 14px;border-radius:6px;border:1px solid #ddd;cursor:pointer;background:#fff;color:#555}
+.os-tab.active{background:#993c1d;color:#fff;border-color:#993c1d}
+.os-panel{display:none}
+.os-panel.active{display:block}
+.issue-label{font-size:13px;font-weight:600;color:#1a1a1a;margin:1rem 0 .25rem}
+ol.steps{padding-left:1.5rem;margin:.5rem 0}
+ol.steps li{font-size:14px;color:#444;padding:.3rem 0;line-height:1.6}
+ol.steps li strong{color:#1a1a1a}
+ol.steps li code{font-family:'Courier New',monospace;font-size:12px;background:#f0f0f0;padding:1px 5px;border-radius:4px}
+ul.simple-list{list-style:none;padding:0;margin:.5rem 0}
+ul.simple-list li{font-size:14px;color:#444;padding:.2rem 0 .2rem 1.25rem;position:relative}
+ul.simple-list li::before{content:"•";position:absolute;left:0;color:#555}
+.dead-end{background:#fdf4f0;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0 0}
+.dead-end p{font-size:13px;color:#555}
+.dead-end p strong{color:#993c1d}
+.tip-note{font-size:13px;color:#444;background:#f0f6ff;border-radius:6px;padding:.6rem 1rem;margin:.75rem 0}
+.warning-note{font-size:13px;color:#7d5a00;background:#fffbea;border:1px solid #f4b942;border-radius:6px;padding:.6rem 1rem;margin:.75rem 0}
+.path-block{font-family:'Courier New',monospace;font-size:12px;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:6px;padding:.5rem .75rem;margin:.5rem 0;color:#555;word-break:break-all}
+.stop-section{border:1px solid #e5e5e5;border-radius:12px;padding:1.25rem;margin-top:1.5rem}
+.stop-section h3{font-size:15px;font-weight:600;margin-bottom:.75rem;color:#1a1a1a}
+.stop-list{list-style:none;padding:0}
+.stop-list li{font-size:14px;color:#555;padding:.25rem 0 .25rem 1.5rem;position:relative}
+.stop-list li::before{content:"✕";position:absolute;left:0;color:#e24b4a;font-size:12px;top:.35rem}
+
+/* Recreation accordions */
+.acc-item{border:1px solid #e5e5e5;border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.acc-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;cursor:pointer;background:#fff;user-select:none}
+.acc-header:hover{background:#fafafa}
+.acc-header-left{display:flex;align-items:center;gap:.75rem}
+.acc-tag{font-size:11px;font-weight:600;background:#f0f0f0;color:#555;padding:3px 10px;border-radius:20px;border:1px solid #e0e0e0;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.acc-tag.studio2{background:#e8f0fb;color:#1F3864;border-color:#b8cef0}
+.acc-title{font-size:15px;font-weight:500;color:#1a1a1a}
+.acc-body{display:none;padding:1.25rem;border-top:1px solid #e5e5e5}
+.acc-body.open{display:block}
+.acc-chevron{width:16px;height:16px;color:#999;transition:transform .2s;flex-shrink:0}
+.acc-chevron.open{transform:rotate(180deg)}
+.step-row{display:flex;gap:1rem;margin:.5rem 0}
+.step-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#f0f0f0;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#555;margin-top:.15rem}
+.step-text{font-size:14px;color:#444;line-height:1.6}
+.step-text strong{color:#1a1a1a}
+.step-text code{font-family:'Courier New',monospace;font-size:12px;background:#f0f0f0;padding:1px 5px;border-radius:4px}
+
+/* Recreation mini table */
+.rec-table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:13px}
+.rec-table th{background:#2E75B6;color:#fff;padding:7px 10px;text-align:left;font-weight:600;font-size:12px}
+.rec-table td{padding:7px 10px;border-bottom:1px solid #e5e5e5;vertical-align:top;color:#444}
+.rec-table tr:nth-child(even) td{background:#f7f7f7}
+.rec-table tr:last-child td{border-bottom:none}
+.rec-table td:first-child{font-weight:500;color:#1a1a1a;white-space:nowrap}
+
+/* Download row */
+.dl-card{background:#f7f7f7;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.dl-card h3{font-size:14px;font-weight:600;margin-bottom:.25rem;color:#1a1a1a}
+.dl-card p{font-size:12px;color:#888;margin-bottom:.75rem}
+.dl-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.dl-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;border:1px solid #ddd;color:#1a1a1a;text-decoration:none;background:#fff}
+.dl-btn:hover{background:#f0f0f0}
+.dl-btn svg{width:14px;height:14px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="legacy-badge">Legacy Application</div>
+<h1>Classic Studio &amp; Plugins</h1>
+<p class="subtitle">Classic Studio, Topaz Studio 2, and all legacy plugins are discontinued and no longer receive updates.</p>
+
+<div class="notice-box">
+  <p>These applications were built for older operating systems and host applications. Compatibility with newer macOS, Windows, and Adobe versions cannot be guaranteed, and functionality may degrade over time.</p>
+  <p>Troubleshooting options are extremely limited. If the steps on this page do not resolve your issue, no further support is available for these products.</p>
+</div>
+
+<div class="scope-grid">
+  <div class="scope-card">
+    <h3>What this page covers</h3>
+    <ul>
+      <li>Product lineage and replacements</li>
+      <li>How to recreate effects in Studio 2</li>
+      <li>Basic troubleshooting steps</li>
+      <li>Plugin installation guides</li>
+    </ul>
+  </div>
+  <div class="scope-card">
+    <h3>Support can still help with</h3>
+    <ul>
+      <li>Purchasing or upgrading to supported Topaz products</li>
+      <li>Confirming compatibility for replacement apps</li>
+      <li>Locating license keys</li>
+    </ul>
+  </div>
+</div>
+
+<!-- DOWNLOADS -->
+<div class="section-label">Downloads</div>
+<p class="body-p" style="margin-bottom:.75rem">Installers are provided for reference only. Continued functionality on modern systems is not guaranteed.</p>
+
+<div class="dl-card">
+  <h3>Topaz Studio 2</h3>
+  <p>Creative editing suite with 40+ filters and 300+ looks</p>
+  <div class="dl-btns">
+    <a class="dl-btn" href="https://downloads.topazlabs.com/deploy/TopazStudio2/latest/TopazStudio2-Full-Installer.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Mac
+    </a>
+    <a class="dl-btn" href="https://downloads.topazlabs.com/deploy/TopazStudio2/latest/TopazStudio2-Full-Installer.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Windows
+    </a>
+  </div>
+</div>
+
+<div class="dl-card">
+  <h3>Classic Studio</h3>
+  <p>Original Topaz Studio creative editing application</p>
+  <div class="dl-btns">
+    <a class="dl-btn" href="https://downloads.topazlabs.com/topazstudio_online_installer.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Mac
+    </a>
+    <a class="dl-btn" href="https://downloads.topazlabs.com/topazstudio_online_installer.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Windows
+    </a>
+  </div>
+</div>
+
+<p class="body-p" style="margin-top:.5rem;font-size:13px;color:#888">Classic plugin installers are available on the <a href="https://docs.topazlabs.com/other-apps/legacy" style="color:#2E75B6">Legacy Products page</a>. A license key is required to activate them.</p>
+
+<!-- PRODUCT LINEAGE -->
+<div class="section-label">Product lineage and replacements</div>
+<p class="body-p" style="margin-bottom:.75rem">Many classic plugins were consolidated into newer Topaz applications. Where functionality has been replaced, it is noted below.</p>
+
+<table class="lineage-table">
+  <thead>
+    <tr>
+      <th>Classic Plugin</th>
+      <th>Replaced by</th>
+      <th>Where to find it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Adjust / Adjust AI</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Precision Contrast, HSL Color Tuning, Basic Adjustment</td>
+    </tr>
+    <tr>
+      <td>Clean</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Precision Detail + Precision Contrast + Clarity + Abstraction</td>
+    </tr>
+    <tr>
+      <td>DeNoise</td>
+      <td><span class="modern-tag">DeNoise AI / Topaz Photo</span></td>
+      <td>Standalone app or Topaz Photo enhancement</td>
+    </tr>
+    <tr>
+      <td>Detail</td>
+      <td><span class="modern-tag">Topaz Photo</span></td>
+      <td>Sharpen and Super Focus enhancements</td>
+    </tr>
+    <tr>
+      <td>Glow</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Glow filter + Radiance filter</td>
+    </tr>
+    <tr>
+      <td>Impression</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Impression filter (direct equivalent)</td>
+    </tr>
+    <tr>
+      <td>InFocus</td>
+      <td><span class="modern-tag">Sharpen AI / Topaz Photo</span></td>
+      <td>Standalone app or Topaz Photo Sharpen enhancement</td>
+    </tr>
+    <tr>
+      <td>Lens Effects</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Lens Blur, Vignette, Glow, Radiance, Motion Blur, Bloom filters</td>
+    </tr>
+    <tr>
+      <td>ReMask</td>
+      <td><span class="modern-tag">Topaz Photo</span></td>
+      <td>Selection and masking tools</td>
+    </tr>
+    <tr>
+      <td>ReStyle</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Looks + Precision Color + HSL Color Tuning + Split Tone</td>
+    </tr>
+    <tr>
+      <td>Simplify</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Abstraction filter (under Stylistic) + optional Edges filter</td>
+    </tr>
+    <tr>
+      <td>Star Effects</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Glow filter (Star type) + Radiance filter</td>
+    </tr>
+    <tr>
+      <td>Texture Effects</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Texture filter (direct equivalent)</td>
+    </tr>
+    <tr>
+      <td>B&amp;W Effects</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Looks + Basic Adjustment + HSL Color Tuning</td>
+    </tr>
+    <tr>
+      <td>Clarity</td>
+      <td><span class="modern-tag">Topaz Studio 2</span></td>
+      <td>Precision Contrast + Precision Detail</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- RECREATION GUIDES -->
+<div class="section-label">How to recreate classic effects in Studio 2</div>
+<p class="body-p" style="margin-bottom:1rem">Topaz Studio 2 includes over 40 filters and 300+ looks that can replicate most classic plugin effects. Use the guides below to rebuild your workflow.</p>
+
+<!-- Adjust AI -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Adjust / Adjust AI effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">Adjust AI is no longer compatible with modern operating systems. The following Studio 2 filters cover its core functionality.</p>
+    <table class="rec-table">
+      <thead><tr><th>Adjust AI Feature</th><th>Studio 2 Equivalent</th></tr></thead>
+      <tbody>
+        <tr><td>Adaptive exposure</td><td>Precision Contrast + Basic Adjustment</td></tr>
+        <tr><td>Color enhancement</td><td>HSL Color Tuning + Color Overlay</td></tr>
+        <tr><td>HDR-style pop and detail</td><td>Precision Detail + Radiance</td></tr>
+        <tr><td>Presets like "Bright &amp; Pop Color"</td><td>Built-in presets under Add Look</td></tr>
+        <tr><td>Creative toning and punch</td><td>ReStyle or Glow for stylized edits</td></tr>
+      </tbody>
+    </table>
+    <p class="issue-label">To get started in Studio 2</p>
+    <ol class="steps">
+      <li>Open your image in Studio 2.</li>
+      <li>Click <strong>Filter</strong> on the right panel.</li>
+      <li>Under Essential, add: <strong>Precision Detail, Precision Contrast, HSL Color Tuning, Basic Adjustment, ReStyle</strong>.</li>
+      <li>Stack and fine-tune each filter to match your desired look.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Clean -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Clean plugin effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">Clean was not added directly to Studio 2, but its effects can be replicated with the following filter combinations.</p>
+    <table class="rec-table">
+      <thead><tr><th>Goal</th><th>Filters to Use</th><th>Settings to Try</th></tr></thead>
+      <tbody>
+        <tr><td>Smooth / plastic clean look</td><td>Precision Detail + Precision Contrast + Clarity</td><td>Lower Small and Medium Detail, lower Micro and Low Contrast, lower overall Clarity</td></tr>
+        <tr><td>Cartoon / painterly clean style</td><td>Abstraction + Glow</td><td>Increase Simplify Size, lower Details Boost, very low Glow Strength and Radius</td></tr>
+        <tr><td>Selective application</td><td>Layer Mask</td><td>Apply to background or skin only</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Impression & Texture Effects -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Impression and Texture Effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">The Impression filter in Studio 2 is a direct equivalent of the classic Impression plugin. The Texture filter fully replaces the old Texture Effects plugin.</p>
+    <p class="issue-label">Recreating Impression</p>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Open your image in Studio 2. Go to <strong>Add Filter (+) - Impression</strong>.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Select a <strong>Brush Type</strong>. Start with a medium or large brush for painterly effects.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Adjust <strong>Stroke Length, Paint Volume, Number of Strokes, and Paint Opacity</strong>. This is where most classic preset looks were defined.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">In the Lighting / Texture sections, adjust <strong>Highlight, Shadow, and Canvas Texture</strong> to recreate the painted canvas finish.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Optionally stack <strong>Precision Contrast, Precision Detail, or Vignette</strong> for more control.</div></div>
+    <div class="step-row"><div class="step-num">6</div><div class="step-text">Save your creation via the top toolbar: <strong>Save Look</strong>.</div></div>
+    <p class="issue-label" style="margin-top:1rem">Recreating Texture Effects</p>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Go to <strong>Add Filter - Texture</strong>.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Choose a texture pack: Canvas, Cracks, Fabric, Grunge, Paper, etc.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Set blend mode to <strong>Overlay or Soft Light</strong> for painterly blending.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Stack multiple textures for more depth, exactly like the old plugin.</div></div>
+    <div class="tip-note">Want a Van Gogh style effect? Use the Impression filter, pick a swirly or painterly brush type, and adjust Stroke Settings and Color Variation. Add the Texture and Glow filters to finish the look.</div>
+  </div>
+</div>
+
+<!-- Lens Effects -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Lens Effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">Lens Effects was not added directly to Studio 2, but all of its features can be replicated by combining filters.</p>
+    <table class="rec-table">
+      <thead><tr><th>Lens Effects Feature</th><th>Studio 2 Equivalent</th><th>Where to Find It</th></tr></thead>
+      <tbody>
+        <tr><td>Bokeh / Depth of Field</td><td>Lens Blur + Masking</td><td>Filter - Lens - Lens Blur. Apply blur then mask the in-focus subject.</td></tr>
+        <tr><td>Vignette</td><td>Vignette</td><td>Filter - Lens - Vignette. Adjust strength and size.</td></tr>
+        <tr><td>Diffusion / Glow</td><td>Glow or Radiance</td><td>Filter - Glow or Filter - Radiance</td></tr>
+        <tr><td>Tilt-Shift</td><td>Lens Distortion + Blur</td><td>Filter - Lens - Lens Distortion combined with blur gradients</td></tr>
+        <tr><td>Graduated ND Filter</td><td>Gradient Filter</td><td>Adjustment - Gradient Filter. Stack multiple gradients.</td></tr>
+        <tr><td>Motion / Zoom Blur</td><td>Motion Blur or Zoom Blur</td><td>Filter - Blur - Motion Blur or Zoom Blur</td></tr>
+        <tr><td>Focal Blur</td><td>Lens Blur + selective masking</td><td>Filter - Lens - Lens Blur. Use brush or gradient mask.</td></tr>
+        <tr><td>Highlights Bloom</td><td>Bloom filter</td><td>Filter - Lens - Bloom</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-note">You can stack multiple lens filters and mask each one for complex compositions - for example, vignette + bokeh + glow layered together.</div>
+  </div>
+</div>
+
+<!-- ReStyle -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating ReStyle effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">ReStyle is available inside Topaz Studio 2 as a filter. The table below maps its features to Studio 2 equivalents.</p>
+    <table class="rec-table">
+      <thead><tr><th>ReStyle Feature</th><th>Studio 2 Equivalent</th></tr></thead>
+      <tbody>
+        <tr><td>One-click color palette change</td><td>Looks (Cinematic, Moody, Warm, Cool, Vintage)</td></tr>
+        <tr><td>Targeted hue, saturation, luminance</td><td>Precision Color</td></tr>
+        <tr><td>Global color harmony</td><td>HSL Color Tuning + Precision Color</td></tr>
+        <tr><td>Split-tone highlights and shadows</td><td>Split Tone</td></tr>
+        <tr><td>Fine exposure / contrast tuning</td><td>Basic Adjustment</td></tr>
+        <tr><td>Layered color styles</td><td>Apply multiple Looks as layers</td></tr>
+        <tr><td>Save custom color styles</td><td>Save Look</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Simplify -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Simplify effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">There is no filter called "Simplify" in Studio 2. The effect was rebuilt using Abstraction under Stylistic filters, optionally paired with Edges.</p>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Go to <strong>Filters - Stylistic - Abstraction</strong>. Increase the main strength or scale to flatten fine detail. Adjust detail and texture sliders to keep large shapes clean.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">(Optional) Add <strong>Filters - Stylistic - Edges</strong> to bring crisp outlines back. If too strong, reduce opacity or try Multiply or Overlay blend mode.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">For a painted effect, layer <strong>Impression or Smudge</strong> after Abstraction. For a more graphic look, stick with Abstraction + Edges only.</div></div>
+  </div>
+</div>
+
+<!-- Star Effects -->
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag studio2">Studio 2</span>
+      <span class="acc-title">Recreating Star Effects</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <div class="warning-note">Star Effects was built for Intel-based systems and is not compatible with Apple Silicon (M-series) Macs. It has not been updated since 2020 and will not open on current macOS versions.</div>
+    <p class="body-p" style="margin:.75rem 0">Nearly all glow and sparkle effects can be recreated in Studio 2 using the Glow filter.</p>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Open your image in Studio 2. Click <strong>Add Filter</strong> in the right panel.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Select <strong>Glow</strong>. This filter creates light blooms and star-like highlights.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Adjust <strong>Primary Glow Strength</strong> to control intensity.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Adjust <strong>Sharpness</strong>: lower for soft light, higher for crisp star edges.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Change <strong>Glow Type to Star or Edge</strong>. The Star type gives sparkle patterns similar to Star Effects.</div></div>
+    <div class="step-row"><div class="step-num">6</div><div class="step-text">(Optional) Add the <strong>Radiance</strong> filter after Glow and lower the opacity for soft halos.</div></div>
+    <div class="step-row"><div class="step-num">7</div><div class="step-text">(Optional) Add <strong>Vignette or Curves</strong> to draw focus toward the glowing areas.</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TROUBLESHOOTING -->
+<div class="section-label">Troubleshooting</div>
+
+<div class="ts-section">
+  <div class="ts-header" onclick="toggle(this)">
+    <div class="ts-title-wrap">
+      <span class="ts-icon">⚠️</span>
+      <span class="ts-title">App will not load / crashes on launch</span>
+    </div>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="ts-body">
+    <div class="warning-note">Troubleshooting for Classic Studio and legacy plugins is extremely limited. These steps represent the full extent of what can be attempted.</div>
+    <div class="os-tabs">
+      <button class="os-tab active" onclick="switchTab(this,'crash-win')">Windows</button>
+      <button class="os-tab" onclick="switchTab(this,'crash-mac')">macOS</button>
+    </div>
+    <div class="os-panel active" id="crash-win">
+      <ol class="steps">
+        <li>Uninstall the application using <strong>Add or Remove Programs</strong>.</li>
+        <li>Reboot your computer.</li>
+        <li>Reinstall from the <a href="https://docs.topazlabs.com/other-apps/legacy" style="color:#2E75B6">Legacy Products page</a>.</li>
+        <li>Open the installer and follow the wizard to completion.</li>
+      </ol>
+      <div class="dead-end"><p><strong>No further steps available.</strong> If the app continues to fail after reinstall, no additional troubleshooting is available on Windows.</p></div>
+    </div>
+    <div class="os-panel" id="crash-mac">
+      <ol class="steps">
+        <li>Delete the application by moving it to the Trash.</li>
+        <li>Remove associated plist (preference) files.</li>
+        <li>Restart your computer and empty the Trash.</li>
+        <li>Reinstall from the <a href="https://docs.topazlabs.com/other-apps/legacy" style="color:#2E75B6">Legacy Products page</a>.</li>
+        <li>Launch the app once as a standalone application.</li>
+      </ol>
+      <div class="dead-end"><p><strong>No further steps available.</strong> If the app still fails to launch, no supported fix exists.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="ts-section">
+  <div class="ts-header" onclick="toggle(this)">
+    <div class="ts-title-wrap">
+      <span class="ts-icon">🔑</span>
+      <span class="ts-title">License key not working / Trial mode after reinstall</span>
+    </div>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="ts-body">
+    <p class="body-p" style="margin:.75rem 0">Classic plugins use license keys rather than email and password login. Your key must be re-entered after every reinstall.</p>
+    <ol class="steps">
+      <li>Go to your <a href="https://topazlabs.com/my-account/downloads/" style="color:#2E75B6">My Products page</a> at topazlabs.com to retrieve your original license key.</li>
+      <li>Open the application and enter the license key when prompted.</li>
+      <li>If the key is not accepted, ensure you are using the correct key for that specific product.</li>
+    </ol>
+    <div class="tip-note">Each legacy plugin has its own unique license key. A key for Topaz Adjust will not activate Topaz Glow, for example.</div>
+  </div>
+</div>
+
+<div class="ts-section">
+  <div class="ts-header" onclick="toggle(this)">
+    <div class="ts-title-wrap">
+      <span class="ts-icon">💾</span>
+      <span class="ts-title">Backing up custom Looks before reinstalling Studio 2</span>
+    </div>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="ts-body">
+    <p class="body-p" style="margin:.75rem 0">Uninstalling Studio 2 will remove all custom Looks unless they are backed up first. Do this before reinstalling.</p>
+    <p class="issue-label">Locate your Looks folder</p>
+    <div class="os-tabs">
+      <button class="os-tab active" onclick="switchTab(this,'looks-win')">Windows</button>
+      <button class="os-tab" onclick="switchTab(this,'looks-mac')">macOS</button>
+    </div>
+    <div class="os-panel active" id="looks-win">
+      <div class="path-block">C:\Users\{YourUsername}\AppData\Local\Topaz Labs LLC\Topaz Studio 2\Looks</div>
+      <ol class="steps">
+        <li>Navigate to the path above.</li>
+        <li>Copy the <strong>Looks</strong> folder to a safe location such as an external drive or cloud storage.</li>
+        <li>After reinstalling Studio 2, copy the folder back to the same path.</li>
+      </ol>
+    </div>
+    <div class="os-panel" id="looks-mac">
+      <div class="path-block">~/Library/Application Support/Topaz Labs LLC/Topaz Studio 2/Looks</div>
+      <ol class="steps">
+        <li>Open Finder and press <strong>CMD + Shift + G</strong> to open Go to Folder.</li>
+        <li>Paste the path above and press Enter.</li>
+        <li>Copy the <strong>Looks</strong> folder to a safe location.</li>
+        <li>After reinstalling, copy it back to the same path.</li>
+      </ol>
+    </div>
+    <div class="tip-note">You can also check where your Looks are saved by opening the Looks panel inside Studio 2 before uninstalling.</div>
+  </div>
+</div>
+
+<!-- PLUGIN INSTALL -->
+<div class="section-label">Plugin installation</div>
+
+<div class="acc-item">
+  <div class="acc-header" onclick="toggleAcc(this)">
+    <div class="acc-header-left">
+      <span class="acc-tag">Photoshop</span>
+      <span class="acc-title">Install Topaz Studio 2 as a Photoshop plugin (Mac)</span>
+    </div>
+    <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="acc-body">
+    <p class="body-p" style="margin-bottom:.75rem">Topaz Studio 2 must be installed manually as a Photoshop plugin on Mac.</p>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Close Photoshop and open Finder. Go to <strong>Applications - Topaz Labs LLC - Topaz Studio 2</strong>.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Right-click the Topaz Studio 2 icon and select <strong>Show Package Contents - Contents - Resources - PS_Plugins</strong>.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Copy the file named <strong>TopazStudio2.plugin</strong>.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Go to <strong>Applications - Adobe Photoshop - Plug-ins</strong> and paste the plugin file.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Open Photoshop and locate Topaz Studio 2 under the <strong>Filters</strong> menu.</div></div>
+    <div class="warning-note"><strong>M-Series Mac users:</strong> You will need to run Photoshop through Rosetta to see the Topaz Studio 2 plugin. Right-click the Photoshop app, select <strong>Get Info</strong>, and check <strong>Open using Rosetta</strong>.</div>
+    <div class="tip-note">Note: Some installations may use a folder named "Topaz Labs" instead of "Topaz Labs LLC." Check both locations if you cannot find the app.</div>
+  </div>
+</div>
+
+<div class="stop-section">
+  <h3>When to stop troubleshooting</h3>
+  <p class="body-p" style="margin-bottom:.75rem">Classic Studio and legacy plugins are unlikely to be compatible with newer computers, operating systems, or updated Adobe products. If you experience any of the following, no further troubleshooting is available:</p>
+  <ul class="stop-list">
+    <li>App fails to launch after clean reinstall</li>
+    <li>Plugin does not appear in Photoshop or Lightroom after manual install</li>
+    <li>Repeated crashes on launch</li>
+    <li>Incompatibility with current macOS or Windows version</li>
+  </ul>
+  <p class="body-p" style="margin-top:.75rem;font-size:13px;color:#888">For continued creative editing, we recommend <a href="https://docs.topazlabs.com/other-apps/legacy" style="color:#2E75B6">migrating to Topaz Studio 2</a> or the current Topaz product suite.</p>
+</div>
+
+</div>
+<script>
+function toggle(header){
+  var body=header.nextElementSibling;
+  var chevron=header.querySelector('.ts-chevron');
+  var open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  chevron.classList.toggle('open',!open);
+}
+function toggleAcc(header){
+  var body=header.nextElementSibling;
+  var chevron=header.querySelector('.acc-chevron');
+  var open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  chevron.classList.toggle('open',!open);
+}
+function switchTab(btn,panelId){
+  var tabs=btn.parentElement.querySelectorAll('.os-tab');
+  tabs.forEach(function(t){t.classList.remove('active')});
+  btn.classList.add('active');
+  var body=btn.closest('.ts-body,.acc-body');
+  var panels=body.querySelectorAll('.os-panel');
+  panels.forEach(function(p){p.classList.remove('active')});
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+</body>
+</html>
